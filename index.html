@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compress photos in your browser and download an image under 200 KB."
+    />
+    <title>PhotoShrink 200KB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PhotoShrink home">
+          <span class="brand-mark">P</span>
+          <span>PhotoShrink</span>
+        </a>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Works offline in your browser
+        </div>
+      </header>
+
+      <section class="hero-copy">
+        <p class="eyebrow">Image compressor</p>
+        <h1>Upload a photo.<br /><span>Make it under 200 KB.</span></h1>
+        <p class="intro">
+          Drop in a photo and get a smaller JPG, PNG, or WebP ready for forms,
+          profiles, and document uploads. Nothing leaves your device.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Photo compression workspace">
+        <aside class="control-panel">
+          <div>
+            <p class="panel-kicker">Target size</p>
+            <div class="target-stat">
+              <span>200</span>
+              <p>KB maximum</p>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <span id="size-meter"></span>
+            </div>
+            <p class="stat-note" id="status-message">
+              Choose a photo to start compressing.
+            </p>
+          </div>
+
+          <div class="upload-tips">
+            <div>
+              <span id="original-size">0 KB</span>
+              <p>original</p>
+            </div>
+            <div>
+              <span id="compressed-size">0 KB</span>
+              <p>compressed</p>
+            </div>
+          </div>
+
+          <div class="privacy-card">
+            <span>Privacy note</span>
+            <p>
+              The image is processed locally with canvas. It is not uploaded to
+              any server.
+            </p>
+          </div>
+        </aside>
+
+        <section class="compressor-card">
+          <label class="drop-zone" id="drop-zone" for="photo-input">
+            <input
+              id="photo-input"
+              type="file"
+              accept="image/*"
+              aria-describedby="upload-help"
+            />
+            <span class="drop-icon" aria-hidden="true">+</span>
+            <strong>Choose or drop your photo</strong>
+            <small id="upload-help">
+              JPG, PNG, or WebP works best. Large photos will be resized
+              automatically.
+            </small>
+          </label>
+
+          <div class="progress-card" id="progress-card" hidden>
+            <div class="progress-heading">
+              <span id="progress-label">Compressing</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="preview-grid">
+            <article class="preview-card">
+              <div class="preview-frame">
+                <img id="original-preview" alt="Original photo preview" />
+                <span class="empty-preview" id="original-empty">
+                  Original preview
+                </span>
+              </div>
+              <div class="preview-meta">
+                <p>Original</p>
+                <strong id="original-details">No photo selected</strong>
+              </div>
+            </article>
+
+            <article class="preview-card accent">
+              <div class="preview-frame">
+                <img id="compressed-preview" alt="Compressed photo preview" />
+                <span class="empty-preview" id="compressed-empty">
+                  Compressed preview
+                </span>
+              </div>
+              <div class="preview-meta">
+                <p>Under 200 KB</p>
+                <strong id="compressed-details">Waiting for upload</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="output-settings">
+            <label for="output-format">
+              <span>Save image as</span>
+              <select id="output-format">
+                <option value="jpeg">JPG (.jpg)</option>
+                <option value="png">PNG (.png)</option>
+                <option value="webp">WebP (.webp)</option>
+              </select>
+            </label>
+            <p id="format-help">Best compatibility and small photo files.</p>
+          </div>
+
+          <div class="actions">
+            <button id="download-button" class="primary-action" type="button" disabled>
+              Download JPG photo
+            </button>
+            <button id="reset-button" class="ghost-action" type="button" disabled>
+              Compress another
+            </button>
+          </div>
+        </section>
+
+        <aside class="results-panel">
+          <div class="results-heading">
+            <p class="panel-kicker">Result</p>
+            <h2 id="result-title">Ready</h2>
+          </div>
+
+          <dl class="result-list">
+            <div>
+              <dt>Savings</dt>
+              <dd id="savings-value">0%</dd>
+            </div>
+            <div>
+              <dt>New dimensions</dt>
+              <dd id="dimension-value">-</dd>
+            </div>
+            <div>
+              <dt id="quality-label">JPG quality</dt>
+              <dd id="quality-value">-</dd>
+            </div>
+            <div>
+              <dt>File name</dt>
+              <dd id="file-name-value">-</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status">Photo compressed</div>
+    <script src="script.js"></script>
+  </body>
+</html>
