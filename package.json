@@ -1,0 +1,38 @@
+{
+  "name": "photoshrink-200kb",
+  "version": "1.0.0",
+  "description": "Privacy-focused browser-based image compression tool that reduces photos to under 200 KB",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve",
+    "test": "echo \"No tests yet - contributions welcome!\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/photoshrink-200kb.git"
+  },
+  "keywords": [
+    "image-compression",
+    "photo-resize",
+    "browser-tool",
+    "privacy",
+    "client-side",
+    "canvas-api",
+    "image-optimizer",
+    "200kb",
+    "compress-images",
+    "webp",
+    "jpg",
+    "png"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/photoshrink-200kb/issues"
+  },
+  "homepage": "https://github.com/yourusername/photoshrink-200kb#readme",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
